@@ -25,6 +25,12 @@ jobs:
       - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
       - run: cargo test --workspace --locked
       - run: scripts/package.sh
-      - run: gh release create "$GITHUB_REF_NAME" dist/*.dmg dist/*.sha256 --draft --verify-tag --generate-notes
+      - name: Add the files to the draft with this tag, or make one
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.dmg dist/*.sha256 --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.dmg dist/*.sha256 --draft --verify-tag --generate-notes
+          fi
         env:
           GH_TOKEN: ${{ github.token }}

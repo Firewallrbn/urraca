@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Difficult</title>
+    <meta name="description" content="A page to test with" />
+    <style>
+      body {
+        margin: 0;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        height: 80px;
+        margin-bottom: -80px;
+        background: rgb(255 0 255);
+        z-index: 5;
+      }
+      /* With an edge, because a long flat end is cut on purpose. */
+      section {
+        height: 1000px;
+        box-sizing: border-box;
+        border-left: 40px solid white;
+      }
+      .late {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: all 0.6s;
+      }
+      .late.seen {
+        opacity: 1;
+        transform: none;
+      }
+      #offer {
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        display: grid;
+        place-items: center;
+        background: rgb(0 0 0 / 50%);
+      }
+      #offer div {
+        width: 500px;
+        height: 300px;
+        background: rgb(255 255 0);
+      }
+    </style>
+  </head>
+  <body>
+    <header></header>
+    <section style="background: rgb(0 90 200)"></section>
+    <section class="late" style="background: rgb(0 150 70)"></section>
+    <section class="late" style="background: rgb(200 120 0)"></section>
+    <section class="late" style="background: rgb(120 60 190)"></section>
+    <script>
+      const seen = new IntersectionObserver(all =>
+        all.filter(e => e.isIntersecting).forEach(e => e.target.classList.add('seen')),
+      );
+      document.querySelectorAll('.late').forEach(e => seen.observe(e));
+      setTimeout(() => {
+        const offer = document.createElement('div');
+        offer.id = 'offer';
+        offer.innerHTML = '<div><p>Join our newsletter</p><button>No thanks</button></div>';
+        offer.querySelector('button').onclick = () => offer.remove();
+        document.body.append(offer);
+      }, 2500);
+    </script>
+  </body>
+</html>

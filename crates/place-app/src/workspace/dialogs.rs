@@ -229,14 +229,12 @@ impl Workspace {
                 Some("Teach Claude Code, Codex and others to save and search here."),
                 button("skill", "Connect")
                     .icon(Icon::Sparkles)
-                    .on_click(
-                        cx.listener(|this, _, _, cx| match place_core::skill::install() {
-                            Ok(f) => {
-                                this.show_toast(format!("Connected {} agents", f.len()), false, cx)
-                            }
-                            Err(e) => this.show_toast(format!("{e:#}"), true, cx),
-                        }),
-                    ),
+                    .on_click(cx.listener(|this, _, _, cx| match connect_agents() {
+                        Ok(f) => {
+                            this.show_toast(format!("Connected {} agents", f.len()), false, cx)
+                        }
+                        Err(e) => this.show_toast(format!("{e:#}"), true, cx),
+                    })),
                 cx,
             ),
         ];
@@ -273,6 +271,15 @@ impl Workspace {
             .child(settings_group(Some("Library"), library, cx))
             .into_any_element()
     }
+}
+
+/// Installs the command that comes next to the app, and teaches the agents to use it.
+fn connect_agents() -> anyhow::Result<Vec<PathBuf>> {
+    let command = std::env::current_exe()?.with_file_name("uiplace");
+    if command.is_file() {
+        place_core::skill::link_command(&command)?;
+    }
+    place_core::skill::install()
 }
 
 /// "My Drive › UI Place": the whole path of a cloud folder is long and holds the user's email.

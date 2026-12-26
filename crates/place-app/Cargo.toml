@@ -1,0 +1,40 @@
+[package]
+name = "place-app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ui-place"
+path = "src/main.rs"
+
+[dependencies]
+place-core.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+gpui = { version = "0.2.2", features = ["runtime_shaders"] }
+futures = "0.3"
+unicode-segmentation = "1"
+# The versions GPUI uses, for the type of its surfaces.
+core-foundation = "0.10"
+core-video = "0.4.3"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSDictionary", "NSString", "NSURL", "NSValue"] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFString"] }
+objc2-core-media = { version = "0.3", default-features = false, features = ["std", "CMTime"] }
+objc2-core-video = { version = "0.3", default-features = false, features = ["std", "CVPixelBuffer", "CVImageBuffer", "CVBuffer"] }
+objc2-av-foundation = { version = "0.3", default-features = false, features = ["std", "AVPlayer", "AVPlayerItem", "AVPlayerItemOutput", "AVVideoSettings", "objc2-core-foundation", "objc2-core-media", "objc2-core-video"] }
+
+# Only for `demo`, which takes the pictures of the README.
+core-graphics = { version = "0.24", optional = true }
+image = { version = "0.25", default-features = false, features = ["png"], optional = true }
+objc = { version = "0.2", optional = true }
+raw-window-handle = { version = "0.6", optional = true }
+
+[features]
+demo = ["dep:core-graphics", "dep:image", "dep:objc", "dep:raw-window-handle"]
+
+# The macros of `objc` ask for this one.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("cargo-clippy"))'] }

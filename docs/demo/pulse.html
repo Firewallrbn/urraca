@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pulse: live revenue analytics</title>
+<meta name="description" content="A dark analytics screen with glowing charts and a compact sidebar.">
+<style>
+:root{--bg:#07070d;--panel:#0f0f1a;--line:#1f1f33;--pink:#ff3d9a;--cyan:#29e7ff;--lime:#b7ff4a;--text:#ecebff;--mute:#8785a8}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--text);font:15px/1.5 "Avenir Next",system-ui}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:900px}
+nav{border-right:1px solid var(--line);padding:28px 20px;display:flex;flex-direction:column;gap:6px}
+nav b{font-size:21px;margin-bottom:24px;color:var(--pink);text-shadow:0 0 18px var(--pink)}
+nav a{padding:9px 12px;border-radius:9px;color:var(--mute)}nav a.on{background:#1b1030;color:#fff;box-shadow:inset 0 0 0 1px #5a2a7a}
+main{padding:32px 36px;display:grid;gap:20px;align-content:start}
+h1{font-size:30px;letter-spacing:-.02em}.row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card small{color:var(--mute)}.card strong{display:block;font-size:30px;letter-spacing:-.03em;margin-top:4px}
+.up{color:var(--lime)}.two{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+svg{display:block;width:100%}.glow{filter:drop-shadow(0 0 8px currentColor)}
+section{padding:110px 90px;border-top:1px solid var(--line)}section h2{font-size:54px;letter-spacing:-.04em;line-height:1.05;max-width:760px}
+section p{color:var(--mute);font-size:19px;max-width:560px;margin-top:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}.three .card{min-height:230px}.three h3{font-size:21px;margin:70px 0 6px}
+footer{padding:60px 90px;color:var(--mute);border-top:1px solid var(--line);display:flex;justify-content:space-between}
+</style></head><body>
+<div class="app"><nav><b>◉ pulse</b><a class="on">Overview</a><a>Revenue</a><a>Customers</a><a>Funnels</a><a>Alerts</a><a>Reports</a></nav>
+<main><h1>Tonight, live</h1>
+<div class="row"><div class="card"><small>Revenue</small><strong>$84,210</strong><span class="up">▲ 12.4%</span></div>
+<div class="card"><small>Active now</small><strong>3,918</strong><span class="up">▲ 6.1%</span></div>
+<div class="card"><small>Conversion</small><strong>4.82%</strong><span class="up">▲ 0.7%</span></div>
+<div class="card"><small>Refunds</small><strong>0.31%</strong><span style="color:var(--pink)">▼ 0.1%</span></div></div>
+<div class="two"><div class="card"><small>Revenue by hour</small>
+<svg viewBox="0 0 760 330"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff3d9a" stop-opacity=".45"/><stop offset="1" stop-color="#ff3d9a" stop-opacity="0"/></linearGradient></defs>
+<g stroke="#1f1f33"><path d="M0 60H760M0 130H760M0 200H760M0 270H760"/></g>
+<path d="M0 270C70 250 90 180 160 190S260 250 320 180 420 70 490 100 600 190 660 90 730 50 760 40V330H0Z" fill="url(#a)"/>
+<path class="glow" style="color:#ff3d9a" d="M0 270C70 250 90 180 160 190S260 250 320 180 420 70 490 100 600 190 660 90 730 50 760 40" fill="none" stroke="#ff3d9a" stroke-width="4"/>
+<path class="glow" style="color:#29e7ff" d="M0 290C90 285 130 240 200 245S330 280 400 230 520 170 590 190 700 170 760 130" fill="none" stroke="#29e7ff" stroke-width="3"/></svg></div>
+<div class="card"><small>Where from</small><svg viewBox="0 0 300 330"><g fill="none" stroke-width="26" transform="rotate(-90 150 160)"><circle cx="150" cy="160" r="105" stroke="#1f1f33"/><circle class="glow" style="color:#ff3d9a" cx="150" cy="160" r="105" stroke="#ff3d9a" stroke-dasharray="310 660"/><circle class="glow" style="color:#29e7ff" cx="150" cy="160" r="105" stroke="#29e7ff" stroke-dasharray="180 660" stroke-dashoffset="-330"/><circle class="glow" style="color:#b7ff4a" cx="150" cy="160" r="105" stroke="#b7ff4a" stroke-dasharray="90 660" stroke-dashoffset="-530"/></g><text x="150" y="170" text-anchor="middle" fill="#ecebff" font-size="38" font-weight="700">62%</text><text x="150" y="194" text-anchor="middle" fill="#8785a8" font-size="14">from search</text></svg></div></div>
+<div class="card"><small>Orders per minute</small><svg viewBox="0 0 1100 120" id="bars"></svg></div>
+</main></div>
+<section><h2>See the spike while it is still a spike.</h2><p>Pulse draws every order the moment it happens, so nobody waits for tomorrow's report.</p>
+<div class="three"><div class="card" style="box-shadow:inset 0 90px 90px -70px #ff3d9a55"><h3>Alerts that explain</h3><small>Each one says what changed and since when.</small></div><div class="card" style="box-shadow:inset 0 90px 90px -70px #29e7ff55"><h3>One shared timeline</h3><small>Deploys, campaigns and sales in one line.</small></div><div class="card" style="box-shadow:inset 0 90px 90px -70px #b7ff4a55"><h3>Quiet by default</h3><small>Nothing blinks unless it matters.</small></div></div></section>
+<section style="background:radial-gradient(700px 400px at 75% 60%,#4a1050,transparent)"><h2>Built for the people on call.</h2><p>Big numbers, dark screens and shortcuts for everything.</p></section>
+<footer><span>◉ pulse</span><span>An invented product</span></footer>
+<script>document.getElementById('bars').innerHTML=Array.from({length:73},(_,i)=>{const h=18+Math.abs(Math.sin(i*.42)*62+Math.cos(i*.9)*28);return `<rect x="${i*15}" y="${118-h}" width="8" height="${h}" rx="3" fill="${i>62?'#b7ff4a':'#39305e'}"/>`}).join('')</script>
+</body></html>

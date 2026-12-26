@@ -21,6 +21,7 @@ type ToggleHandler = Rc<dyn Fn(&bool, &mut Window, &mut App)>;
 pub enum Icon {
     ArrowLeft,
     Check,
+    ChevronDown,
     ChevronLeft,
     ChevronRight,
     Copy,
@@ -51,6 +52,7 @@ impl Icon {
         match self {
             Icon::ArrowLeft => "icons/arrow-left.svg",
             Icon::Check => "icons/check.svg",
+            Icon::ChevronDown => "icons/chevron-down.svg",
             Icon::ChevronLeft => "icons/chevron-left.svg",
             Icon::ChevronRight => "icons/chevron-right.svg",
             Icon::Copy => "icons/copy.svg",

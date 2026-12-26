@@ -38,14 +38,33 @@ impl Workspace {
             )
     }
 
-    pub(super) fn heading(
+    fn is_open(&self, section: &str) -> bool {
+        !self.settings.collapsed.contains(section)
+    }
+
+    fn toggle_section(&mut self, section: &str, cx: &mut Context<Self>) {
+        if !self.settings.collapsed.remove(section) {
+            self.settings.collapsed.insert(section.into());
+        }
+        self.settings.save();
+        cx.notify();
+    }
+
+    /// The title of a section, which hides or shows what is under it.
+    fn heading(
         &self,
         text: &'static str,
         action: Option<AnyElement>,
-        cx: &App,
+        cx: &mut Context<Self>,
     ) -> AnyElement {
         let t = *Theme::get(cx);
+        let arrow = if self.is_open(text) {
+            Icon::ChevronDown
+        } else {
+            Icon::ChevronRight
+        };
         div()
+            .id(text)
             .flex()
             .flex_none()
             .items_center()
@@ -53,10 +72,21 @@ impl Workspace {
             .h(px(28.0))
             .mt(px(10.0))
             .px(px(8.0))
+            .rounded(px(7.0))
             .text_size(px(TEXT_SM))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(t.text_muted)
-            .child(text)
+            .cursor_pointer()
+            .hover(|s| s.text_color(t.text))
+            .on_click(cx.listener(move |this, _, _, cx| this.toggle_section(text, cx)))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(4.0))
+                    .child(text)
+                    .child(icon(arrow, 12.0, t.text_muted)),
+            )
             .children(action)
             .into_any_element()
     }
@@ -138,11 +168,19 @@ impl Workspace {
 
         let plus = icon_button("new-collection", Icon::Plus)
             .small()
-            .on_click(cx.listener(|this, _, w, cx| this.begin_collection(w, cx)))
+            .on_click(cx.listener(|this, _, w, cx| {
+                cx.stop_propagation();
+                this.begin_collection(w, cx)
+            }))
             .into_any_element();
         list = list.child(self.heading("Collections", Some(plus), cx));
+        let open = self.is_open("Collections");
         for (i, c) in self.overview.collections.iter().enumerate() {
             let on = f.collection.as_deref() == Some(&c.name);
+            // What is filtering now stays in sight.
+            if !open && !on {
+                continue;
+            }
             let (name, gone) = (c.name.clone(), c.name.clone());
             let mut row = self
                 .nav_row(
@@ -183,7 +221,7 @@ impl Workspace {
         }
         if let Some((input, _)) = &self.new_collection {
             list = list.child(self.input_box(input, cx));
-        } else if self.overview.collections.is_empty() {
+        } else if open && self.overview.collections.is_empty() {
             list = list.child(
                 div()
                     .px(px(8.0))
@@ -207,8 +245,12 @@ impl Workspace {
                 continue;
             }
             list = list.child(self.heading(title, None, cx));
+            let open = self.is_open(title);
             for (value, count) in values.iter().take(max) {
                 let on = f.facets.iter().any(|(a, b)| *a == facet && b == value);
+                if !open && !on {
+                    continue;
+                }
                 let v = value.clone();
                 list = list.child(
                     self.nav_row(
@@ -296,6 +338,10 @@ impl Workspace {
                 cx.notify();
             }
         });
+        // So the new one is seen when it is done.
+        if self.settings.collapsed.remove("Collections") {
+            self.settings.save();
+        }
         self.new_collection = Some((input, sub));
         cx.notify();
     }

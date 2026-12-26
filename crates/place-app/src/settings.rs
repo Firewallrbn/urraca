@@ -1,5 +1,7 @@
 //! Appearance settings, kept in `settings.json` next to the library.
 
+use std::collections::BTreeSet;
+
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -18,6 +20,8 @@ pub struct AppSettings {
     pub light_theme: String,
     pub dark_theme: String,
     pub sidebar_visible: bool,
+    /// Sidebar sections that show only their title.
+    pub collapsed: BTreeSet<String>,
     /// Width of a card in the grid.
     pub card_width: f32,
 }
@@ -30,6 +34,7 @@ impl Default for AppSettings {
             light_theme: "paper".into(),
             dark_theme: "charcoal".into(),
             sidebar_visible: true,
+            collapsed: BTreeSet::new(),
             card_width: 260.0,
         }
     }

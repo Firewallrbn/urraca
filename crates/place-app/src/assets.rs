@@ -13,6 +13,7 @@ macro_rules! icons {
 static ICONS: &[(&str, &[u8])] = icons!(
     "icons/arrow-left.svg",
     "icons/check.svg",
+    "icons/chevron-down.svg",
     "icons/chevron-left.svg",
     "icons/chevron-right.svg",
     "icons/copy.svg",

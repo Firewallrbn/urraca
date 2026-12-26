@@ -7,7 +7,9 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 app="$root/dist/UI Place.app"
 version="$(awk -F'"' '/^\[workspace\.package\]/{p=1} p&&/^version/{print $2; exit}' "$root/Cargo.toml")"
 
-(cd "$root" && cargo build --release --workspace)
+# The oldest macOS it runs on, also for the parts in C.
+export MACOSX_DEPLOYMENT_TARGET=13.0
+(cd "$root" && cargo build --release --workspace --locked)
 bin="${CARGO_TARGET_DIR:-$root/target}/release"
 
 tmp="$(mktemp -d)"
@@ -23,6 +25,7 @@ rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 iconutil -c icns "$tmp/icon.iconset" -o "$app/Contents/Resources/icon.icns"
 cp "$bin/ui-place" "$bin/uiplace" "$app/Contents/MacOS/"
+cp "$root/licenses/DEPENDENCIES.txt" "$app/Contents/Resources/Licenses.txt"
 cat > "$app/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -35,7 +38,7 @@ cat > "$app/Contents/Info.plist" <<EOF
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$version</string>
   <key>CFBundleVersion</key><string>$version</string>
-  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>LSMinimumSystemVersion</key><string>$MACOSX_DEPLOYMENT_TARGET</string>
   <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 EOF

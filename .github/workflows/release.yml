@@ -1,0 +1,30 @@
+# A tag like v0.1.0 builds the app and leaves a draft release, to read before publishing it.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTUP_TOOLCHAIN: "1.96.0"
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag is the version of the app
+        run: test "$GITHUB_REF_NAME" = "v$(awk -F'"' '/^version/{print $2; exit}' Cargo.toml)"
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - run: cargo test --workspace --locked
+      - run: scripts/package.sh
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.dmg dist/*.sha256 --draft --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

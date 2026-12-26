@@ -89,8 +89,11 @@ If the same field changed on two Macs, the newest change stays. Deleting an item
 cargo test --workspace --locked
 UIPLACE_HOME=$(mktemp -d) cargo run -p place-app    # an empty library, apart from yours
 scripts/demo.sh                                     # makes the pictures above again
+scripts/package.sh                                  # makes the disk image of a release
 ```
 
 One test captures [a page made to be difficult](crates/place-core/tests/page.html) in a real Chrome, with a sticky menu, a late pop-up and sections that only appear on scroll, and checks every row of the result.
+
+To release, change the version in `Cargo.toml` and push a tag like `v0.1.0`. GitHub builds the app and leaves a draft release to review.
 
 The code uses parts of GPUI and Lucide: see [THIRD-PARTY.md](THIRD-PARTY.md).

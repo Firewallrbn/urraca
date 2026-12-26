@@ -7,14 +7,16 @@
 
 Rust · GPUI · SQLite · no account, no server, no AI key
 
-![The library: a grid of saved interfaces with filters by type, style and color](docs/img/grid.png)
+![The library: saved websites and a video, with filters by type, style and color](docs/img/library.png)
 </div>
 
 Bookmarks forget what a page looked like, and screenshots cannot be searched. UI Place keeps both: tell Claude Code or Codex "save this UI: \<link>" and it captures the site, looks at it, and adds a title, style and tags. Later, the same agent can use what you saved as reference for something new.
 
+![A video saved from X, playing next to its description, tags and colors](docs/img/video.png)
+
 ![A saved website: the full page next to its tags, colors, fonts and notes](docs/img/website.png)
 
-<sub>The interfaces in the pictures are invented for them: they are the pages in [`docs/demo`](docs/demo), captured by UI Place itself.</sub>
+<sub>In the pictures: a [design by Sean Galt](https://x.com/seanaiux/status/2136189668915818570), [PrecioReal](https://precioreal.com), [Blood](https://blood-lang.org) and [Dapta](https://dapta.ai), which belong to their authors. Pulse, in the last one, is invented: it is a page of [`docs/demo`](docs/demo).</sub>
 
 ## The interesting parts
 
@@ -88,7 +90,7 @@ If the same field changed on two Macs, the newest change stays. Deleting an item
 ```sh
 cargo test --workspace --locked
 UIPLACE_HOME=$(mktemp -d) cargo run -p place-app    # an empty library, apart from yours
-scripts/demo.sh                                     # makes the pictures above again
+scripts/demo.sh                                     # makes the last picture above again
 scripts/package.sh                                  # makes the disk image of a release
 ```
 

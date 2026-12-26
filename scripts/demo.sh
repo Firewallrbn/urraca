@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Makes the pictures of the README from a demo library, apart from the real one. Its interfaces are
+# Makes a picture of the README from a demo library, apart from the real one. Its interfaces are
 # the pages in docs/demo, of products that do not exist.
-#   scripts/demo.sh [folder]     where to leave the pictures (docs/img)
+#   scripts/demo.sh [folder]     where to leave it (docs/img)
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 out="${1:-$root/docs/img}"
@@ -44,5 +44,4 @@ sqlite3 "$UIPLACE_HOME/library.sqlite" \
 
 mkdir -p "$out"
 UIPLACE_DEMO="$tmp/pictures" "$bin/ui-place"
-cp "$tmp/pictures/1-grid.png" "$out/grid.png"
 cp "$tmp/pictures/4-website.png" "$out/website.png"

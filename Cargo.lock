@@ -4087,68 +4087,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
-name = "place-app"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "core-foundation 0.10.0",
- "core-graphics 0.24.0",
- "core-video",
- "futures",
- "gpui",
- "image",
- "objc",
- "objc2",
- "objc2-av-foundation",
- "objc2-core-foundation",
- "objc2-core-media",
- "objc2-core-video",
- "objc2-foundation",
- "place-core",
- "raw-window-handle",
- "serde",
- "serde_json",
- "unicode-segmentation",
-]
-
-[[package]]
-name = "place-cli"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "clap",
- "place-core",
- "serde_json",
-]
-
-[[package]]
-name = "place-core"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "base64 0.22.1",
- "dirs 6.0.0",
- "image",
- "objc2",
- "objc2-av-foundation",
- "objc2-core-foundation",
- "objc2-core-graphics",
- "objc2-core-media",
- "objc2-foundation",
- "objc2-image-io",
- "percent-encoding",
- "rusqlite",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "tungstenite",
- "ureq",
- "url",
- "uuid",
-]
-
-[[package]]
 name = "png"
 version = "0.17.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6238,6 +6176,68 @@ dependencies = [
  "percent-encoding",
  "serde",
  "serde_derive",
+]
+
+[[package]]
+name = "urraca-app"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "core-foundation 0.10.0",
+ "core-graphics 0.24.0",
+ "core-video",
+ "futures",
+ "gpui",
+ "image",
+ "objc",
+ "objc2",
+ "objc2-av-foundation",
+ "objc2-core-foundation",
+ "objc2-core-media",
+ "objc2-core-video",
+ "objc2-foundation",
+ "raw-window-handle",
+ "serde",
+ "serde_json",
+ "unicode-segmentation",
+ "urraca-core",
+]
+
+[[package]]
+name = "urraca-cli"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "serde_json",
+ "urraca-core",
+]
+
+[[package]]
+name = "urraca-core"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "base64 0.22.1",
+ "dirs 6.0.0",
+ "image",
+ "objc2",
+ "objc2-av-foundation",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-core-media",
+ "objc2-foundation",
+ "objc2-image-io",
+ "percent-encoding",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tungstenite",
+ "ureq",
+ "url",
+ "uuid",
 ]
 
 [[package]]

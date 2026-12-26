@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#db2777"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">UP</text>
+  <!-- A magpie, urraca in Spanish, with something shiny. -->
+  <path d="M31 46v10M37 46v10" stroke="#17131f" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M27 31 9 53q-1.5 2.5 1.5 3L16 56.5 38 43Z" fill="#17131f"/>
+  <path d="M46 21.5C46 14.5 41 10.5 35 10.5S24 15 23.5 22C23 28 20 31.5 20 38c0 7 5.5 11.5 12.5 11.5C41.5 49.5 46 42 46 33Z" fill="#17131f"/>
+  <path d="M45.9 30C45.5 41 40.5 48 32.5 48 37.5 43 36 34 45.9 30Z" fill="#fff"/>
+  <path d="M22.5 32C28 29 33 31.5 32 37.5 31 43 24 45.5 17.5 46.5 20 42 20 37 22.5 32Z" fill="#fff"/>
+  <path d="M45 16.5 53.5 20.2 45.5 23Z" fill="#17131f"/>
+  <circle cx="38.5" cy="18.5" r="2" fill="#fff"/>
+  <path d="M55 14.5l1.6 4.1 4.1 1.6-4.1 1.6L55 25.9l-1.6-4.1-4.1-1.6 4.1-1.6Z" fill="#ffd84d"/>
 </svg>
